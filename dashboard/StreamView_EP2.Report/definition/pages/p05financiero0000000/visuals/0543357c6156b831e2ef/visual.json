@@ -68,7 +68,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'ROI mediano por tramo de presupuesto'"
+                  "Value": "'El tramo USD 5–20 M rinde menos (ROI mediano 1,30x); sobre USD 60 M, 2,58x'"
                 }
               }
             }
@@ -88,7 +88,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'El tramo 5–20M es el más riesgoso; > 60M el más seguro'"
+                  "Value": "'ROI mediano = ingresos / presupuesto. Películas con datos ≥ USD 10.000 (n = 3.492)'"
                 }
               }
             }

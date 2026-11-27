@@ -85,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Calificación promedio por año'"
+                  "Value": "'Las series se evalúan mejor que las películas todos los años (2025: 7,31 vs 6,45)'"
                 }
               }
             }
@@ -105,7 +105,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Las series se evalúan mejor que las películas todos los años'"
+                  "Value": "'Calificación promedio (0–10). El eje NO parte en cero para ver la diferencia: lea las cifras'"
                 }
               }
             }

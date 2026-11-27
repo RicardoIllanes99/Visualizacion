@@ -86,7 +86,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 directores'"
+                  "Value": "'Ningún director supera 21 títulos: la producción está muy atomizada'"
                 }
               }
             }
@@ -106,7 +106,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Directores con más títulos en el catálogo'"
+                  "Value": "'N.º de títulos por director (top 10)'"
                 }
               }
             }

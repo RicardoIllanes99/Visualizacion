@@ -196,12 +196,80 @@ VAR _v = [Calificación Promedio]
 RETURN
     SWITCH ( TRUE (),
         ISBLANK ( _v ), "#B0B0B0",
-        _v >= 7, "#1baf7a",
-        _v >= 6, "#eda100",
-        "#e34948"
+        _v >= 7, "#1A4F91",
+        _v >= 6, "#7FB0EA",
+        "#D55E00"
     )
 // Usar en Formato condicional > Color de fondo/fuente > Valor del campo
 // (siempre acompañado del número, nunca sólo color)
 
 Color ROI =
-IF ( [ROI Mediano] >= 1, "#1baf7a", "#e34948" )
+IF ( [ROI Mediano] >= 1, "#1A4F91", "#D55E00" )
+
+// ================= EV3: contexto en KPIs y página Detalle de género =================
+
+Año Inicial Sel =
+CALCULATE ( MIN ( Contenido[anio_estreno] ), ALLSELECTED ( Calendario ) )
+
+Año Final Sel =
+CALCULATE ( MAX ( Contenido[anio_estreno] ), ALLSELECTED ( Calendario ) )
+
+% No Inglés Año Inicial =
+VAR _a = [Año Inicial Sel] RETURN CALCULATE ( [% Contenido No Inglés], REMOVEFILTERS ( Calendario ), Contenido[anio_estreno] = _a )
+
+% No Inglés Año Final =
+VAR _a = [Año Final Sel] RETURN CALCULATE ( [% Contenido No Inglés], REMOVEFILTERS ( Calendario ), Contenido[anio_estreno] = _a )
+
+Var pp No Inglés =
+( [% No Inglés Año Final] - [% No Inglés Año Inicial] ) * 100
+
+Ctx Total =
+FORMAT ( [Total Películas], "#,0" ) & " películas · " & FORMAT ( [Total Series], "#,0" ) & " series"
+
+Ctx No Inglés =
+IF ( [Año Inicial Sel] < [Año Final Sel], FORMAT ( [Año Final Sel], "0" ) & ": " & FORMAT ( [% No Inglés Año Final], "0.0%" ) & "  (" & FORMAT ( [Var pp No Inglés], "+0.0;-0.0;0.0" ) & " pp vs " & FORMAT ( [Año Inicial Sel], "0" ) & ")", "Seleccione más de un año para comparar" )
+
+Ctx Calificación =
+"Películas " & FORMAT ( CALCULATE ( [Calificación Promedio], KEEPFILTERS ( Contenido[tipo] = "Película" ) ), "0.00" ) & " · Series " & FORMAT ( CALCULATE ( [Calificación Promedio], KEEPFILTERS ( Contenido[tipo] = "Serie" ) ), "0.00" )
+
+Ctx Estrella =
+FORMAT ( [Contenidos Estrella], "#,0" ) & " títulos (nota ≥ 7 y popularidad alta)"
+
+Ctx ROI =
+"Mediano " & FORMAT ( [ROI Mediano], "0.00" ) & "x · " & FORMAT ( [% Películas Rentables], "0%" ) & " rentables · n = " & FORMAT ( [Películas con Datos Financieros], "#,0" )
+
+Género Seleccionado =
+SELECTEDVALUE ( Puente_Genero[genero], "Varios géneros" )
+
+Dt Título =
+"Detalle de género: " & [Género Seleccionado]
+
+Dt Subtítulo =
+FORMAT ( [Total Contenidos], "#,0" ) & " títulos (" & FORMAT ( DIVIDE ( [Total Contenidos], CALCULATE ( [Total Contenidos], REMOVEFILTERS ( Puente_Genero ) ) ), "0.0%" ) & " del catálogo filtrado)  ·  Volver con el botón ← o Alt + flecha izquierda"
+
+Calificación Catálogo =
+CALCULATE ( [Calificación Promedio], REMOVEFILTERS ( Puente_Genero ) )
+
+% Estrella Catálogo =
+CALCULATE ( [% Contenidos Estrella], REMOVEFILTERS ( Puente_Genero ) )
+
+ROI Mediano Catálogo =
+CALCULATE ( [ROI Mediano], REMOVEFILTERS ( Puente_Genero ) )
+
+% No Inglés Catálogo =
+CALCULATE ( [% Contenido No Inglés], REMOVEFILTERS ( Puente_Genero ) )
+
+Dt Ctx Calificación =
+"Catálogo: " & FORMAT ( [Calificación Catálogo], "0.00" ) & "  (" & FORMAT ( [Calificación Promedio] - [Calificación Catálogo], "+0.00;-0.00;0.00" ) & ")"
+
+Dt Ctx Estrella =
+"Catálogo: " & FORMAT ( [% Estrella Catálogo], "0.0%" ) & "  (" & FORMAT ( ( [% Contenidos Estrella] - [% Estrella Catálogo] ) * 100, "+0.0;-0.0;0.0" ) & " pp)"
+
+Dt Ctx ROI =
+IF ( ISBLANK ( [ROI Mediano] ), "Sin películas con datos financieros", "Catálogo: " & FORMAT ( [ROI Mediano Catálogo], "0.00" ) & "x · n = " & FORMAT ( [Películas con Datos Financieros], "#,0" ) & " películas" )
+
+Dt Ctx No Inglés =
+"Catálogo: " & FORMAT ( [% No Inglés Catálogo], "0.0%" ) & "  (" & FORMAT ( ( [% Contenido No Inglés] - [% No Inglés Catálogo] ) * 100, "+0.0;-0.0;0.0" ) & " pp)"
+
+Dt Ctx Títulos =
+FORMAT ( [Total Películas], "#,0" ) & " películas · " & FORMAT ( [Total Series], "#,0" ) & " series"

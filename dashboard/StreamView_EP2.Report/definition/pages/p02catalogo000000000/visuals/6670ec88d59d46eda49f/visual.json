@@ -130,7 +130,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Comparación de países (≥ 300 títulos)'"
+                  "Value": "'Japón (7,17) y China (7,05) superan en nota a EE.UU. (6,49), líder en volumen'"
                 }
               }
             }
@@ -150,7 +150,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ordene por cualquier columna haciendo clic en el encabezado'"
+                  "Value": "'Países con ≥ 300 títulos. Ordene por cualquier columna con clic en el encabezado'"
                 }
               }
             }

@@ -192,11 +192,11 @@ table _Medidas
 		displayFolder: 05 Textos dinámicos
 		lineageTag: d3527188-e8b4-4774-bdf7-368ee5ec2984
 
-	measure 'Color Valoración' = VAR _v = [Calificación Promedio] RETURN SWITCH ( TRUE (), ISBLANK ( _v ), "#B0B0B0", _v >= 7, "#1baf7a", _v >= 6, "#eda100", "#e34948" )
+	measure 'Color Valoración' = VAR _v = [Calificación Promedio] RETURN SWITCH ( TRUE (), ISBLANK ( _v ), "#B0B0B0", _v >= 7, "#1A4F91", _v >= 6, "#7FB0EA", "#D55E00" )
 		displayFolder: 06 Formato condicional
 		lineageTag: adabd720-d47d-43b5-bbd3-ee7c6a3fd57f
 
-	measure 'Color ROI' = IF ( [ROI Mediano] >= 1, "#1baf7a", "#e34948" )
+	measure 'Color ROI' = IF ( [ROI Mediano] >= 1, "#1A4F91", "#D55E00" )
 		displayFolder: 06 Formato condicional
 		lineageTag: a477b5eb-8724-47f9-bd6d-f5069419a973
 
@@ -281,6 +281,103 @@ table _Medidas
 	measure 'Película Mayor Ingreso' = VAR _t = TOPN ( 1, FILTER ( VALUES ( Contenido[title] ), NOT ISBLANK ( [Ingresos Totales] ) ), [Ingresos Totales], DESC ) RETURN MAXX ( _t, Contenido[title] )
 		displayFolder: 07 KPIs adicionales
 		lineageTag: 82187565-3b70-4681-807d-8f7509f3ce00
+
+	measure 'Año Inicial Sel' = CALCULATE ( MIN ( Contenido[anio_estreno] ), ALLSELECTED ( Calendario ) )
+		formatString: 0
+		displayFolder: 08 Contexto EV3
+		lineageTag: 5e2c236d-3a58-4147-9e0a-105ba35f76b8
+
+	measure 'Año Final Sel' = CALCULATE ( MAX ( Contenido[anio_estreno] ), ALLSELECTED ( Calendario ) )
+		formatString: 0
+		displayFolder: 08 Contexto EV3
+		lineageTag: aa32c725-6a07-4adc-9861-6cf0bda4c276
+
+	measure '% No Inglés Año Inicial' = VAR _a = [Año Inicial Sel] RETURN CALCULATE ( [% Contenido No Inglés], REMOVEFILTERS ( Calendario ), Contenido[anio_estreno] = _a )
+		formatString: 0.0%
+		displayFolder: 08 Contexto EV3
+		lineageTag: 44a2bd50-4059-4a7c-9498-ab38f41252b5
+
+	measure '% No Inglés Año Final' = VAR _a = [Año Final Sel] RETURN CALCULATE ( [% Contenido No Inglés], REMOVEFILTERS ( Calendario ), Contenido[anio_estreno] = _a )
+		formatString: 0.0%
+		displayFolder: 08 Contexto EV3
+		lineageTag: 8f652ade-8d6e-4aad-80d7-697c205dd5fe
+
+	measure 'Var pp No Inglés' = ( [% No Inglés Año Final] - [% No Inglés Año Inicial] ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 08 Contexto EV3
+		lineageTag: 3d5069b4-18e2-4876-8e0d-690a16eb3c30
+
+	measure 'Ctx Total' = FORMAT ( [Total Películas], "#,0" ) & " películas · " & FORMAT ( [Total Series], "#,0" ) & " series"
+		displayFolder: 08 Contexto EV3
+		lineageTag: 814c1e4b-b622-4b1e-bfa5-e4865a2985ba
+
+	measure 'Ctx No Inglés' = IF ( [Año Inicial Sel] < [Año Final Sel], FORMAT ( [Año Final Sel], "0" ) & ": " & FORMAT ( [% No Inglés Año Final], "0.0%" ) & "  (" & FORMAT ( [Var pp No Inglés], "+0.0;-0.0;0.0" ) & " pp vs " & FORMAT ( [Año Inicial Sel], "0" ) & ")", "Seleccione más de un año para comparar" )
+		displayFolder: 08 Contexto EV3
+		lineageTag: 0541cab2-fed5-4d08-a089-19c6fc4f9c34
+
+	measure 'Ctx Calificación' = "Películas " & FORMAT ( CALCULATE ( [Calificación Promedio], KEEPFILTERS ( Contenido[tipo] = "Película" ) ), "0.00" ) & " · Series " & FORMAT ( CALCULATE ( [Calificación Promedio], KEEPFILTERS ( Contenido[tipo] = "Serie" ) ), "0.00" )
+		displayFolder: 08 Contexto EV3
+		lineageTag: d2399007-ccbe-4ffd-8a2a-9b65993452ff
+
+	measure 'Ctx Estrella' = FORMAT ( [Contenidos Estrella], "#,0" ) & " títulos (nota ≥ 7 y popularidad alta)"
+		displayFolder: 08 Contexto EV3
+		lineageTag: 264448e4-1638-4ced-b0e4-9b34031ab0ba
+
+	measure 'Ctx ROI' = "Mediano " & FORMAT ( [ROI Mediano], "0.00" ) & "x · " & FORMAT ( [% Películas Rentables], "0%" ) & " rentables · n = " & FORMAT ( [Películas con Datos Financieros], "#,0" )
+		displayFolder: 08 Contexto EV3
+		lineageTag: ed4a5735-1297-4f76-a3cc-59ab795b6525
+
+	measure 'Género Seleccionado' = SELECTEDVALUE ( Puente_Genero[genero], "Varios géneros" )
+		displayFolder: 09 Detalle de género
+		lineageTag: 9ce66c91-3bde-4044-91ed-f57f67fb4c0a
+
+	measure 'Dt Título' = "Detalle de género: " & [Género Seleccionado]
+		displayFolder: 09 Detalle de género
+		lineageTag: 6288fe55-1307-477d-aa89-66d64f34769e
+
+	measure 'Dt Subtítulo' = FORMAT ( [Total Contenidos], "#,0" ) & " títulos (" & FORMAT ( DIVIDE ( [Total Contenidos], CALCULATE ( [Total Contenidos], REMOVEFILTERS ( Puente_Genero ) ) ), "0.0%" ) & " del catálogo filtrado)  ·  Volver con el botón ← o Alt + flecha izquierda"
+		displayFolder: 09 Detalle de género
+		lineageTag: 2740e512-dd11-4ac1-84b9-486ae0fe3aaf
+
+	measure 'Calificación Catálogo' = CALCULATE ( [Calificación Promedio], REMOVEFILTERS ( Puente_Genero ) )
+		formatString: #,0.00
+		displayFolder: 09 Detalle de género
+		lineageTag: 46214996-f501-452c-89e7-7c6c681ab432
+
+	measure '% Estrella Catálogo' = CALCULATE ( [% Contenidos Estrella], REMOVEFILTERS ( Puente_Genero ) )
+		formatString: 0.0%
+		displayFolder: 09 Detalle de género
+		lineageTag: 5a18605a-0736-437a-92fb-8bb68f0d3ce1
+
+	measure 'ROI Mediano Catálogo' = CALCULATE ( [ROI Mediano], REMOVEFILTERS ( Puente_Genero ) )
+		formatString: 0.00"x"
+		displayFolder: 09 Detalle de género
+		lineageTag: 7d2d9203-c482-4308-a406-3823436cd9ea
+
+	measure '% No Inglés Catálogo' = CALCULATE ( [% Contenido No Inglés], REMOVEFILTERS ( Puente_Genero ) )
+		formatString: 0.0%
+		displayFolder: 09 Detalle de género
+		lineageTag: 966205c3-a5c7-4702-8826-6fa89980f98f
+
+	measure 'Dt Ctx Calificación' = "Catálogo: " & FORMAT ( [Calificación Catálogo], "0.00" ) & "  (" & FORMAT ( [Calificación Promedio] - [Calificación Catálogo], "+0.00;-0.00;0.00" ) & ")"
+		displayFolder: 09 Detalle de género
+		lineageTag: 2c88cf46-d042-47cb-9f70-26dd6f58da37
+
+	measure 'Dt Ctx Estrella' = "Catálogo: " & FORMAT ( [% Estrella Catálogo], "0.0%" ) & "  (" & FORMAT ( ( [% Contenidos Estrella] - [% Estrella Catálogo] ) * 100, "+0.0;-0.0;0.0" ) & " pp)"
+		displayFolder: 09 Detalle de género
+		lineageTag: 2b2be737-63ae-4c33-99ab-607cace74174
+
+	measure 'Dt Ctx ROI' = IF ( ISBLANK ( [ROI Mediano] ), "Sin películas con datos financieros", "Catálogo: " & FORMAT ( [ROI Mediano Catálogo], "0.00" ) & "x · n = " & FORMAT ( [Películas con Datos Financieros], "#,0" ) & " películas" )
+		displayFolder: 09 Detalle de género
+		lineageTag: d397d366-7615-4831-bd2e-5bd1cf88547d
+
+	measure 'Dt Ctx No Inglés' = "Catálogo: " & FORMAT ( [% No Inglés Catálogo], "0.0%" ) & "  (" & FORMAT ( ( [% Contenido No Inglés] - [% No Inglés Catálogo] ) * 100, "+0.0;-0.0;0.0" ) & " pp)"
+		displayFolder: 09 Detalle de género
+		lineageTag: bd4d031c-09eb-4d48-8d50-17b6f3dac1d1
+
+	measure 'Dt Ctx Títulos' = FORMAT ( [Total Películas], "#,0" ) & " películas · " & FORMAT ( [Total Series], "#,0" ) & " series"
+		displayFolder: 09 Detalle de género
+		lineageTag: dc2b9f1c-5959-4928-b988-575d7b88a0e6
 
 	column x
 		dataType: string

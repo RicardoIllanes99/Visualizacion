@@ -85,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'ROI mediano por género'"
+                  "Value": "'Animación (2,29x), Familiar (2,18x) y Terror (2,15x) tienen el mejor ROI mediano'"
                 }
               }
             }
@@ -105,7 +105,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Géneros con ≥ 50 películas con datos'"
+                  "Value": "'Géneros con ≥ 50 películas con datos financieros. Clic derecho → Obtener detalles'"
                 }
               }
             }

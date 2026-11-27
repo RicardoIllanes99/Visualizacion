@@ -86,7 +86,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Composición por idioma y año'"
+                  "Value": "'El inglés baja de 46 % (2010) a 42 % (2025) de los estrenos del catálogo'"
                 }
               }
             }
@@ -106,7 +106,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Crece la participación de contenido asiático e iberoamericano'"
+                  "Value": "'Composición por grupo de idioma y año de estreno (100 % = títulos del año)'"
                 }
               }
             }

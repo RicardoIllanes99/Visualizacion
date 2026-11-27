@@ -5,7 +5,7 @@
     "x": 20,
     "y": 8,
     "z": 1000,
-    "height": 80,
+    "height": 90,
     "width": 980,
     "tabOrder": 1000
   },
@@ -31,10 +31,37 @@
               {
                 "textRuns": [
                   {
-                    "value": "¿Qué tenemos, de dónde viene y quién lo produce?  ·  Estreno 2010–2025  ·  Fuente: catálogo StreamView (películas y series)",
+                    "value": "Usuario: ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#52514E",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Contenidos y Adquisición   ·   ",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#52514E"
+                    }
+                  },
+                  {
+                    "value": "Nivel 2: ¿Qué géneros, idiomas y países concentran los títulos 2010–2025?",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0B0B0B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Clic derecho en un género → Obtener detalles",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1A4F91",
+                      "fontStyle": "italic"
                     }
                   }
                 ]

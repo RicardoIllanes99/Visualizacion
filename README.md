@@ -42,6 +42,7 @@ StreamView/
 │   ├── powerquery/                ← código M de las 10 consultas de Power Query
 │   ├── dax/                       ← tablas calculadas y medidas DAX
 │   ├── eda_streamview.py          ← mismas reglas que Power Query, en Python
+│   ├── ev3_actualizar_reporte.py  ← cambios de la EV3 sobre el informe PBIR
 │   └── diagramas.py               ← diagrama del modelo y wireframe
 └── images/                        ← gráficos estáticos usados en informe y presentación
 ```
@@ -86,8 +87,30 @@ El parámetro `RutaDatos` apunta a `C:\Users\Administrador\Desktop\StreamView_Fi
 | 4 | Tendencias                  | Directorio y Producto     | ¿Cómo cambia la composición en el tiempo?         |
 | 5 | Financiero Películas       | Directorio y Adquisición | ¿Qué películas rinden y con qué presupuesto?     |
 | 6 | Hallazgos y Recomendaciones | Todos                     | ¿Qué decisiones tomar?                             |
+| 7 | Detalle de género (oculta)  | Contenidos, Adquisición y Marketing | ¿Conviene adquirir o promocionar este género? |
+
+La página 7 no aparece en la navegación: se abre con **clic derecho en un género → Obtener detalles** desde cualquier gráfico que muestre géneros, y se vuelve con el botón **← Volver**.
 
 Todas las páginas comparten los mismos **filtros sincronizados** (Tipo, Año, Género, País e Idioma), el botón **Limpiar filtros** y la navegación por botones. En Hallazgos, los botones **"Ver evidencia"** llevan al gráfico que respalda cada conclusión.
+
+
+## Cambios para la Evaluación 3 (diseño y evaluación crítica)
+
+Aplicados con `src/ev3_actualizar_reporte.py` sobre la versión EP2. Las medidas nuevas están en `src/dax/02_medidas.dax` (carpetas *08 Contexto EV3* y *09 Detalle de género*).
+
+| Criterio de la clase | Cambio |
+| -------------------- | ------ |
+| Design Thinking | Cada página indica su **usuario** y la **pregunta del árbol** que responde (nivel 1 a 5) |
+| Information Scent | Los **títulos son conclusiones** verificables con el propio gráfico; el subtítulo explica la métrica |
+| Exceso de información | El Resumen pasa de 10 a **5 KPIs** |
+| Contexto insuficiente | Cada KPI muestra una comparación (p. ej., «2025: 57,9 % (+4,1 pp vs 2010)») |
+| Elegir bien el gráfico | Se reemplazan el área apilada (volumen constante, no aporta) y el treemap de 22 géneros por **barras ordenadas** |
+| Comparar con tasas | Géneros, países e idiomas se comparan en **% del catálogo**, no en conteos |
+| Progressive Disclosure | Nueva página **Detalle de género** (obtención de detalles) con KPIs frente al catálogo |
+| Escala truncada | Todas las barras parten en cero; la única línea que no parte en cero (calificación) lo advierte en su subtítulo |
+| Legibilidad / color | Paleta apta para daltonismo (base Okabe-Ito, sin par verde/rojo) y escala ordenada naranja → azul para los niveles de valoración |
+
+**Importante:** el `.pbix` de `dashboard/` todavía es el de la EP2. Abre `StreamView_EP2.pbip`, revisa y usa **Archivo → Guardar como → .pbix** para regenerarlo.
 
 ## Fuentes y reglas de transformación
 

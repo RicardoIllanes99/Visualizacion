@@ -85,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Popularidad mediana por año'"
+                  "Value": "'Popularidad: películas suben hasta 2024 y series caen desde 2018 (2025 incompleto)'"
                 }
               }
             }
@@ -105,7 +105,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Índice relativo TMDB (no son reproducciones). 2025 aún sin votos suficientes'"
+                  "Value": "'Mediana del índice TMDB por tipo; escalas de películas y series no comparables entre sí'"
                 }
               }
             }

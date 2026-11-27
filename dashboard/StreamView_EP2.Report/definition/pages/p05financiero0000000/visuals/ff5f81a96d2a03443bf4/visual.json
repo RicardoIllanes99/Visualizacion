@@ -5,7 +5,7 @@
     "x": 20,
     "y": 8,
     "z": 1000,
-    "height": 80,
+    "height": 90,
     "width": 980,
     "tabOrder": 1000
   },
@@ -31,10 +31,37 @@
               {
                 "textRuns": [
                   {
-                    "value": "¿Qué películas rinden y con qué presupuesto?  (sólo películas con budget y revenue ≥ USD 10.000)  ·  Estreno 2010–2025  ·  Fuente: catálogo StreamView (películas y series)",
+                    "value": "Usuario: ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#52514E",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Directorio y Adquisición   ·   ",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#52514E"
+                    }
+                  },
+                  {
+                    "value": "Nivel 3: ¿Qué tramos de presupuesto y géneros de películas logran mayor ROI mediano?",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0B0B0B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sólo 21,8 % de las películas tiene presupuesto e ingresos ≥ USD 10.000: no generalizar al resto",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1A4F91",
+                      "fontStyle": "italic"
                     }
                   }
                 ]

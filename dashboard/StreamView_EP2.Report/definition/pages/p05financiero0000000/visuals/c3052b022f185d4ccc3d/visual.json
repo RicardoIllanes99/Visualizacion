@@ -126,6 +126,26 @@
             "text": {
               "expr": {
                 "Literal": {
+                  "Value": "'Los mayores ingresos son superproducciones de USD 80 M o más (Avengers: Endgame, USD 2.799 M)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
                   "Value": "'Top 10 por ingresos'"
                 }
               }

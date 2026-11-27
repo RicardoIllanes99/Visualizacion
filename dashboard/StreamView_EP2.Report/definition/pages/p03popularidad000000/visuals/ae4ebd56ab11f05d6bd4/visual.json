@@ -126,7 +126,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 más populares'"
+                  "Value": "'Los títulos más populares (talk shows) tienen nota 5,8–6,5: popular no es bien evaluado'"
                 }
               }
             }
@@ -146,7 +146,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Candidatos naturales para campañas de alcance'"
+                  "Value": "'Popularidad promedio del índice TMDB (no son reproducciones)'"
                 }
               }
             }

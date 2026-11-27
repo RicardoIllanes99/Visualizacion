@@ -42,12 +42,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Total Contenidos"
+                  "Property": "Participación en Catálogo"
                 }
               },
-              "queryRef": "_Medidas.Total Contenidos",
-              "nativeQueryRef": "Títulos",
-              "displayName": "Títulos"
+              "queryRef": "_Medidas.Participación en Catálogo",
+              "nativeQueryRef": "% del catálogo",
+              "displayName": "% del catálogo"
             }
           ]
         }
@@ -62,7 +62,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "Total Contenidos"
+                "Property": "Participación en Catálogo"
               }
             },
             "direction": "Descending"
@@ -85,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 idiomas'"
+                  "Value": "'El inglés es 44 % del catálogo; chino, japonés y coreano suman 25 %'"
                 }
               }
             }
@@ -105,7 +105,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'El inglés domina en volumen'"
+                  "Value": "'% de títulos por idioma original (top 10)'"
                 }
               }
             }

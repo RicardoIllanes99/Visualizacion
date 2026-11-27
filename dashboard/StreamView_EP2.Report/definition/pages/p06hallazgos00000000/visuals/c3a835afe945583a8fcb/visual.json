@@ -5,7 +5,7 @@
     "x": 20,
     "y": 8,
     "z": 1000,
-    "height": 80,
+    "height": 90,
     "width": 980,
     "tabOrder": 1000
   },
@@ -31,10 +31,25 @@
               {
                 "textRuns": [
                   {
-                    "value": "¿Qué decisiones deberían tomarse?  ·  Estreno 2010–2025  ·  Fuente: catálogo StreamView (películas y series)",
+                    "value": "Usuario: ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#52514E",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Todos   ·   ",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#52514E"
+                    }
+                  },
+                  {
+                    "value": "Nivel 5: ¿Qué acción priorizar? Cada recomendación tiene su botón «Ver evidencia»",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0B0B0B"
                     }
                   }
                 ]

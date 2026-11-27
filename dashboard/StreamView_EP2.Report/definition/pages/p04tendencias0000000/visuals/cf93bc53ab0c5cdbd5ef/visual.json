@@ -5,7 +5,7 @@
     "x": 20,
     "y": 8,
     "z": 1000,
-    "height": 80,
+    "height": 90,
     "width": 980,
     "tabOrder": 1000
   },
@@ -31,10 +31,37 @@
               {
                 "textRuns": [
                   {
-                    "value": "¿Cómo cambia la composición del catálogo en el tiempo?  ·  Estreno 2010–2025  ·  Fuente: catálogo StreamView (películas y series)",
+                    "value": "Usuario: ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#52514E",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Directorio y Producto   ·   ",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#52514E"
+                    }
+                  },
+                  {
+                    "value": "Nivel 3: ¿Cómo variaron año a año el % no inglés, la nota y el % estrella (2010–2025)?",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0B0B0B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ojo: 2025 está incompleto (pocos votos acumulados); compárelo con cautela",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1A4F91",
+                      "fontStyle": "italic"
                     }
                   }
                 ]

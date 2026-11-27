@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "942c059f18b2be462b75",
   "position": {
-    "x": 807.0000000000001,
-    "y": 222,
+    "x": 335,
+    "y": 100,
     "z": 23000,
-    "height": 110,
-    "width": 248.33333333333334,
+    "height": 130,
+    "width": 300,
     "tabOrder": 23000
   },
   "visual": {
@@ -27,8 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.% Contenido No Inglés",
-              "nativeQueryRef": "% contenido no inglés",
-              "displayName": "% contenido no inglés"
+              "nativeQueryRef": "% en idioma distinto del inglés",
+              "displayName": "% en idioma distinto del inglés"
             }
           ]
         }
@@ -42,6 +42,31 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Ctx No Inglés"
                 }
               }
             }

@@ -3,17 +3,17 @@
   "name": "484a258eabe77a96586b",
   "position": {
     "x": 20,
-    "y": 708,
+    "y": 660,
     "z": 28000,
-    "height": 350,
+    "height": 400,
     "width": 770,
     "tabOrder": 28000
   },
   "visual": {
-    "visualType": "treemap",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
-        "Group": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -27,12 +27,13 @@
                 }
               },
               "queryRef": "Puente_Genero.genero",
-              "nativeQueryRef": "genero",
+              "nativeQueryRef": "Género",
+              "displayName": "Género",
               "active": true
             }
           ]
         },
-        "Values": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -42,13 +43,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Total Contenidos"
+                  "Property": "Participación en Catálogo"
                 }
               },
-              "queryRef": "_Medidas.Total Contenidos",
-              "nativeQueryRef": "Títulos",
-              "displayName": "Títulos",
-              "active": true
+              "queryRef": "_Medidas.Participación en Catálogo",
+              "nativeQueryRef": "% del catálogo",
+              "displayName": "% del catálogo"
             }
           ]
         }
@@ -63,7 +63,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "Total Contenidos"
+                "Property": "Participación en Catálogo"
               }
             },
             "direction": "Descending"
@@ -86,7 +86,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'¿Qué géneros predominan?'"
+                  "Value": "'Drama está en 46 % del catálogo y Comedia en 28,5 %'"
                 }
               }
             }
@@ -106,7 +106,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Drama, Comedia y Acción y Aventura lideran'"
+                  "Value": "'% de títulos por género (top 10). Un título puede tener varios géneros. Clic derecho → Obtener detalles'"
                 }
               }
             }
@@ -116,19 +116,6 @@
     },
     "drillFilterOtherVisuals": true,
     "objects": {
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "labels": [
         {
           "properties": {
@@ -141,13 +128,26 @@
             }
           }
         }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "47ea4d2b07b766d82382",
+        "name": "ev3topn",
         "field": {
           "Column": {
             "Expression": {
@@ -158,12 +158,97 @@
             "Property": "genero"
           }
         },
-        "type": "Categorical",
+        "type": "TopN",
         "filter": {
           "Version": 2,
           "From": [
             {
-              "Name": "t",
+              "Name": "subquery",
+              "Expression": {
+                "Subquery": {
+                  "Query": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "c",
+                        "Entity": "Puente_Genero",
+                        "Type": 0
+                      },
+                      {
+                        "Name": "_",
+                        "Entity": "_Medidas",
+                        "Type": 0
+                      }
+                    ],
+                    "Select": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "c"
+                            }
+                          },
+                          "Property": "genero"
+                        },
+                        "Name": "field"
+                      }
+                    ],
+                    "OrderBy": [
+                      {
+                        "Direction": 2,
+                        "Expression": {
+                          "Measure": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "_"
+                              }
+                            },
+                            "Property": "Total Contenidos"
+                          }
+                        }
+                      }
+                    ],
+                    "Top": 10,
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "c"
+                                        }
+                                      },
+                                      "Property": "genero"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "'Sin información'"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "Type": 2
+            },
+            {
+              "Name": "c",
               "Entity": "Puente_Genero",
               "Type": 0
             }
@@ -171,30 +256,22 @@
           "Where": [
             {
               "Condition": {
-                "Not": {
-                  "Expression": {
-                    "In": {
-                      "Expressions": [
-                        {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "t"
-                              }
-                            },
-                            "Property": "genero"
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "c"
                           }
-                        }
-                      ],
-                      "Values": [
-                        [
-                          {
-                            "Literal": {
-                              "Value": "'Sin información'"
-                            }
-                          }
-                        ]
-                      ]
+                        },
+                        "Property": "genero"
+                      }
+                    }
+                  ],
+                  "Table": {
+                    "SourceRef": {
+                      "Source": "subquery"
                     }
                   }
                 }
