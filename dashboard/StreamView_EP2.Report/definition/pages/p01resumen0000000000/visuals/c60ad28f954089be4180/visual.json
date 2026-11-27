@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "c60ad28f954089be4180",
   "position": {
-    "x": 20,
-    "y": 245,
+    "x": 810,
+    "y": 345,
     "z": 27000,
-    "height": 400,
+    "height": 350,
     "width": 770,
     "tabOrder": 27000
   },
@@ -85,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Películas en otro idioma: de 39 % (2010) a 45 % (2025); en series ya son 71 %'"
+                  "Value": "'El catálogo se internacionaliza'"
                 }
               }
             }
@@ -105,7 +105,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% de títulos en idioma distinto del inglés, por año de estreno y tipo'"
+                  "Value": "'% de títulos en idiomas distintos del inglés'"
                 }
               }
             }

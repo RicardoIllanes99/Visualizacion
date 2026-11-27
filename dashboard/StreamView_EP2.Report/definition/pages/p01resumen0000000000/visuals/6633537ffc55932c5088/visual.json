@@ -5,7 +5,7 @@
     "x": 20,
     "y": 8,
     "z": 1000,
-    "height": 90,
+    "height": 80,
     "width": 980,
     "tabOrder": 1000
   },
@@ -31,37 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Usuario: ",
-                    "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#52514E",
-                      "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": "Directorio   ·   ",
+                    "value": "¿Cómo está el catálogo hoy?  ·  Estreno 2010–2025  ·  Fuente: catálogo StreamView (películas y series)",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#52514E"
-                    }
-                  },
-                  {
-                    "value": "Nivel 1: ¿Cómo cambió el catálogo 2010–2025 en idioma, género, nota y rentabilidad?",
-                    "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#0B0B0B"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Detalle a un clic: clic derecho en un género → Obtener detalles → Detalle de género",
-                    "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#1A4F91",
-                      "fontStyle": "italic"
                     }
                   }
                 ]

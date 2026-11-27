@@ -1,11 +1,13 @@
 # StreamView Analytics: dashboard de Visual Analytics en Power BI
 
-Proyecto de las **Evaluaciones 2 y 3** de **ADY1104 Visualización de Datos** (Duoc UC, Escuela de Informática y Telecomunicaciones).
+Proyecto de la **Evaluación Parcial N.º 2** de **ADY1104 Visualización de Datos** (Duoc UC, Escuela de Informática y Telecomunicaciones).
 
 Actuamos como equipo consultor de **StreamView Analytics**, una plataforma de streaming latinoamericana. El trabajo transforma su catálogo de **31.991 películas y series (2010–2025)** en un dashboard interactivo, un informe ejecutivo y una presentación con recomendaciones de negocio.
 
 **Equipo:** Ricardo Illanes · Marvin Francisconi
 **Docente:** Pablo Espinoza · **Sección:** 001V
+
+> **Evaluación 3:** todo lo de la EV3 (informe, presentación, dashboard actualizado, datos y código) está en la carpeta [`Evaluacion_3/`](Evaluacion_3/). Esta carpeta raíz corresponde a la Evaluación 2.
 
 ---
 
@@ -31,9 +33,8 @@ StreamView/
 │   ├── StreamView_EP2.SemanticModel/  ← modelo de datos, medidas DAX y consultas (TMDL)
 │   └── tema_streamview.json       ← tema de colores del dashboard
 ├── docs/
-│   ├── Informe_Ejecutivo_StreamView_EV3.pdf   ← informe ejecutivo EV3 (+ .docx editable)
-│   ├── Presentacion_StreamView_EV3.pdf        ← presentación EV3 (+ .pptx con notas del orador)
-│   └── ep2/                                   ← entregables de la Evaluación 2
+│   ├── Informe_Ejecutivo_StreamView.docx
+│   └── Presentacion_StreamView.pptx   (+ versiones PDF)
 ├── data/
 │   ├── raw/                       ← los 2 CSV originales del caso (sin modificar)
 │   └── processed/kpis_validacion.json ← KPIs de referencia calculados en Python
@@ -43,8 +44,6 @@ StreamView/
 │   ├── powerquery/                ← código M de las 10 consultas de Power Query
 │   ├── dax/                       ← tablas calculadas y medidas DAX
 │   ├── eda_streamview.py          ← mismas reglas que Power Query, en Python
-│   ├── ev3_actualizar_reporte.py  ← cambios de la EV3 sobre el informe PBIR
-│   ├── ev3_graficos.py            ← árbol de preguntas y gráficos del informe EV3
 │   └── diagramas.py               ← diagrama del modelo y wireframe
 └── images/                        ← gráficos estáticos usados en informe y presentación
 ```
@@ -89,30 +88,8 @@ El parámetro `RutaDatos` apunta a `C:\Users\Administrador\Desktop\StreamView_Fi
 | 4 | Tendencias                  | Directorio y Producto     | ¿Cómo cambia la composición en el tiempo?         |
 | 5 | Financiero Películas       | Directorio y Adquisición | ¿Qué películas rinden y con qué presupuesto?     |
 | 6 | Hallazgos y Recomendaciones | Todos                     | ¿Qué decisiones tomar?                             |
-| 7 | Detalle de género (oculta)  | Contenidos, Adquisición y Marketing | ¿Conviene adquirir o promocionar este género? |
-
-La página 7 no aparece en la navegación: se abre con **clic derecho en un género → Obtener detalles** desde cualquier gráfico que muestre géneros, y se vuelve con el botón **← Volver**.
 
 Todas las páginas comparten los mismos **filtros sincronizados** (Tipo, Año, Género, País e Idioma), el botón **Limpiar filtros** y la navegación por botones. En Hallazgos, los botones **"Ver evidencia"** llevan al gráfico que respalda cada conclusión.
-
-
-## Cambios para la Evaluación 3 (diseño y evaluación crítica)
-
-Aplicados con `src/ev3_actualizar_reporte.py` sobre la versión EP2. Las medidas nuevas están en `src/dax/02_medidas.dax` (carpetas *08 Contexto EV3* y *09 Detalle de género*).
-
-| Criterio de la clase | Cambio |
-| -------------------- | ------ |
-| Design Thinking | Cada página indica su **usuario** y la **pregunta del árbol** que responde (nivel 1 a 5) |
-| Information Scent | Los **títulos son conclusiones** verificables con el propio gráfico; el subtítulo explica la métrica |
-| Exceso de información | El Resumen pasa de 10 a **5 KPIs** |
-| Contexto insuficiente | Cada KPI muestra una comparación (p. ej., «2025: 57,9 % (+4,1 pp vs 2010)») |
-| Elegir bien el gráfico | Se reemplazan el área apilada (volumen constante, no aporta) y el treemap de 22 géneros por **barras ordenadas** |
-| Comparar con tasas | Géneros, países e idiomas se comparan en **% del catálogo**, no en conteos |
-| Progressive Disclosure | Nueva página **Detalle de género** (obtención de detalles) con KPIs frente al catálogo |
-| Escala truncada | Todas las barras parten en cero; la única línea que no parte en cero (calificación) lo advierte en su subtítulo |
-| Legibilidad / color | Paleta apta para daltonismo (base Okabe-Ito, sin par verde/rojo) y escala ordenada naranja → azul para los niveles de valoración |
-
-**Importante:** el `.pbix` de `dashboard/` todavía es el de la EP2. Abre `StreamView_EP2.pbip`, revisa y usa **Archivo → Guardar como → .pbix** para regenerarlo.
 
 ## Fuentes y reglas de transformación
 
@@ -147,11 +124,9 @@ Las 60 medidas DAX están en `src/dax/` y en `dashboard/StreamView_EP2.SemanticM
 ## Principales hallazgos
 
 1. **El catálogo se internacionaliza:** el inglés baja de 60,6 % a 54,9 % en las películas, y el contenido asiático y en español es más popular.
-2. **Animación** es el único género de películas en el top 3 de popularidad y de nota, con 24,4 % de contenidos estrella y el mayor ROI mediano (2,29x).
+2. **Animación** es el único género de películas que es popular y bien evaluado a la vez, con un ROI mediano de 2,29x.
 3. **Popular no es lo mismo que bien evaluado:** la correlación entre ambas es de 0,32.
 4. **Las películas rinden 2,92x en conjunto,** pero el tramo de presupuesto de USD 5 a 20 M es el más riesgoso.
-
-El árbol de preguntas, la justificación de cada gráfico, la evaluación con los cinco pasos y las mejoras priorizadas están en `docs/Informe_Ejecutivo_StreamView_EV3.pdf`.
 
 ## Herramientas
 

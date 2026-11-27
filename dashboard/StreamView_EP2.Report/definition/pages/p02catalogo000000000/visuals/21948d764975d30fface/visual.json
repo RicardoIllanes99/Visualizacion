@@ -86,7 +86,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'8 de los 10 actores con más títulos son actores de voz japoneses (anime)'"
+                  "Value": "'Top 10 actores'"
                 }
               }
             }
@@ -106,7 +106,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'N.º de títulos por actor (top 10)'"
+                  "Value": "'Predominan actores de voz de anime'"
                 }
               }
             }

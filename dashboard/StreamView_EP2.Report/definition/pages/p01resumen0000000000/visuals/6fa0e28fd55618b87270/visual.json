@@ -3,9 +3,9 @@
   "name": "6fa0e28fd55618b87270",
   "position": {
     "x": 810,
-    "y": 660,
+    "y": 708,
     "z": 29000,
-    "height": 400,
+    "height": 350,
     "width": 770,
     "tabOrder": 29000
   },
@@ -42,12 +42,12 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Participación en Catálogo"
+                  "Property": "Total Contenidos"
                 }
               },
-              "queryRef": "_Medidas.Participación en Catálogo",
-              "nativeQueryRef": "% del catálogo",
-              "displayName": "% del catálogo"
+              "queryRef": "_Medidas.Total Contenidos",
+              "nativeQueryRef": "Títulos",
+              "displayName": "Títulos"
             }
           ]
         }
@@ -62,7 +62,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "Participación en Catálogo"
+                "Property": "Total Contenidos"
               }
             },
             "direction": "Descending"
@@ -85,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'EE.UU. participa en 34 % del catálogo; Japón, Reino Unido, China y Corea suman 31 %'"
+                  "Value": "'Top 10 países productores'"
                 }
               }
             }
@@ -105,7 +105,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% de títulos por país productor (top 10). Las coproducciones cuentan en cada país'"
+                  "Value": "'EE.UU. participa en un tercio del catálogo; Asia es el segundo polo'"
                 }
               }
             }
@@ -122,19 +122,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             }

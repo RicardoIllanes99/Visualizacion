@@ -87,7 +87,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Más presupuesto se asocia a más ingresos (Spearman 0,71), con alta dispersión'"
+                  "Value": "'¿Existe relación entre presupuesto e ingresos?'"
                 }
               }
             }
@@ -107,7 +107,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Escala logarítmica; cada punto es una película'"
+                  "Value": "'Escala logarítmica: relación positiva pero con alta dispersión'"
                 }
               }
             }

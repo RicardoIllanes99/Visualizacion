@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "8410dbd85c0a36c4ca15",
   "position": {
-    "x": 1280,
-    "y": 100,
+    "x": 1331.666666666667,
+    "y": 222,
     "z": 25000,
-    "height": 130,
-    "width": 300,
+    "height": 110,
+    "width": 248.33333333333334,
     "tabOrder": 25000
   },
   "visual": {
@@ -27,8 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.ROI Agregado",
-              "nativeQueryRef": "ROI agregado de películas",
-              "displayName": "ROI agregado de películas"
+              "nativeQueryRef": "ROI películas",
+              "displayName": "ROI películas"
             }
           ]
         }
@@ -42,31 +42,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Ctx ROI"
                 }
               }
             }

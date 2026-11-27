@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Drama y Comedia lideran tanto en películas como en series'"
+                  "Value": "'Géneros por tipo de contenido'"
                 }
               }
             }
@@ -123,7 +123,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'N.º de títulos por género y tipo. Suspenso, Romance y Terror no existen en la taxonomía de series'"
+                  "Value": "'Suspenso, Romance y Terror no existen en la taxonomía de series'"
                 }
               }
             }

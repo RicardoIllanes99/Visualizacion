@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "3d85d7e53e09771ac389",
   "position": {
-    "x": 810,
-    "y": 245,
+    "x": 20,
+    "y": 345,
     "z": 26000,
-    "height": 400,
+    "height": 350,
     "width": 770,
     "tabOrder": 26000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "stackedAreaChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,16 +20,33 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Puente_Genero"
+                      "Entity": "Calendario"
                     }
                   },
-                  "Property": "genero"
+                  "Property": "Año"
                 }
               },
-              "queryRef": "Puente_Genero.genero",
-              "nativeQueryRef": "Género",
-              "displayName": "Género",
+              "queryRef": "Calendario.Año",
+              "nativeQueryRef": "Año",
               "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Contenido"
+                    }
+                  },
+                  "Property": "tipo"
+                }
+              },
+              "queryRef": "Contenido.tipo",
+              "nativeQueryRef": "tipo"
             }
           ]
         },
@@ -43,33 +60,15 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "% Contenidos Estrella"
+                  "Property": "Total Contenidos"
                 }
               },
-              "queryRef": "_Medidas.% Contenidos Estrella",
-              "nativeQueryRef": "% contenidos estrella",
-              "displayName": "% contenidos estrella"
+              "queryRef": "_Medidas.Total Contenidos",
+              "nativeQueryRef": "Títulos",
+              "displayName": "Títulos"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Medidas"
-                  }
-                },
-                "Property": "% Contenidos Estrella"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "visualContainerObjects": {
@@ -86,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Historia, Animación y Ciencia Ficción tienen más contenidos estrella (22–25 %)'"
+                  "Value": "'Evolución del catálogo por año'"
                 }
               }
             }
@@ -106,7 +105,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% de títulos con nota ≥ 7, ≥ 50 votos y popularidad ≥ mediana. Excluye géneros con < 500 títulos'"
+                  "Value": "'1.000 películas y 1.000 series por año: el crecimiento está en la composición'"
                 }
               }
             }
@@ -116,13 +115,20 @@
     },
     "drillFilterOtherVisuals": true,
     "objects": {
-      "labels": [
+      "legend": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             }
@@ -143,164 +149,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "ev3topn",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Puente_Genero"
-              }
-            },
-            "Property": "genero"
-          }
-        },
-        "type": "TopN",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "subquery",
-              "Expression": {
-                "Subquery": {
-                  "Query": {
-                    "Version": 2,
-                    "From": [
-                      {
-                        "Name": "c",
-                        "Entity": "Puente_Genero",
-                        "Type": 0
-                      },
-                      {
-                        "Name": "_",
-                        "Entity": "_Medidas",
-                        "Type": 0
-                      }
-                    ],
-                    "Select": [
-                      {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "c"
-                            }
-                          },
-                          "Property": "genero"
-                        },
-                        "Name": "field"
-                      }
-                    ],
-                    "OrderBy": [
-                      {
-                        "Direction": 2,
-                        "Expression": {
-                          "Measure": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "_"
-                              }
-                            },
-                            "Property": "% Contenidos Estrella"
-                          }
-                        }
-                      }
-                    ],
-                    "Top": 10,
-                    "Where": [
-                      {
-                        "Condition": {
-                          "Not": {
-                            "Expression": {
-                              "In": {
-                                "Expressions": [
-                                  {
-                                    "Column": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Source": "c"
-                                        }
-                                      },
-                                      "Property": "genero"
-                                    }
-                                  }
-                                ],
-                                "Values": [
-                                  [
-                                    {
-                                      "Literal": {
-                                        "Value": "'Sin información'"
-                                      }
-                                    }
-                                  ],
-                                  [
-                                    {
-                                      "Literal": {
-                                        "Value": "'Western'"
-                                      }
-                                    }
-                                  ],
-                                  [
-                                    {
-                                      "Literal": {
-                                        "Value": "'Música'"
-                                      }
-                                    }
-                                  ],
-                                  [
-                                    {
-                                      "Literal": {
-                                        "Value": "'Noticias'"
-                                      }
-                                    }
-                                  ]
-                                ]
-                              }
-                            }
-                          }
-                        }
-                      }
-                    ]
-                  }
-                }
-              },
-              "Type": 2
-            },
-            {
-              "Name": "c",
-              "Entity": "Puente_Genero",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "c"
-                          }
-                        },
-                        "Property": "genero"
-                      }
-                    }
-                  ],
-                  "Table": {
-                    "SourceRef": {
-                      "Source": "subquery"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

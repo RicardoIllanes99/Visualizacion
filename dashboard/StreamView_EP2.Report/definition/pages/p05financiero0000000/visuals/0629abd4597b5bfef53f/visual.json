@@ -126,7 +126,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Los ROI más altos son películas de USD 1–4,5 M, muchas de terror (hasta 125x)'"
+                  "Value": "'Top 10 por ROI (presupuesto ≥ USD 1 M)'"
                 }
               }
             }
@@ -146,7 +146,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presupuesto ≥ USD 1 M. Referencia para adquisiciones de bajo costo'"
+                  "Value": "'Éxitos de bajo presupuesto: referencia para adquisiciones'"
                 }
               }
             }
