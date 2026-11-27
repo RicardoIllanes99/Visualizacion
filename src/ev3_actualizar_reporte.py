@@ -221,7 +221,7 @@ header(P2, "6828a4", "Catálogo", "Contenidos y Adquisición",
 # ============================================================ 3. Popularidad
 P3 = "p03popularidad000000"
 TIT.update({
-    (P3, "40b42f"): ("Animación es el único género de películas popular y bien evaluado a la vez",
+    (P3, "40b42f"): ("Animación es el único género de películas en el top 3 de popularidad y de nota (6,94)",
                      "Arriba-derecha = popular y bien evaluado. Compare películas y series por separado (filtro Tipo)"),
     (P3, "ae4ebd"): ("Los títulos más populares (talk shows) tienen nota 5,8–6,5: popular no es bien evaluado",
                      "Popularidad promedio del índice TMDB (no son reproducciones)"),
@@ -438,3 +438,11 @@ if P7 not in meta["pageOrder"]:
 meta["activePageName"] = P1
 save(pj, meta)
 print("Informe actualizado")
+
+# Precisión del hallazgo de Animación en la página Hallazgos
+p, v = load("p06hallazgos00000000", "c5024d")
+for par in v["visual"]["objects"]["general"][0]["properties"]["paragraphs"]:
+    for r in par["textRuns"]:
+        r["value"] = r["value"].replace("Animación es el único género popular y bien evaluado en películas",
+                                        "Animación es el único género de películas en el top 3 de popularidad y de nota")
+save(p, v)
